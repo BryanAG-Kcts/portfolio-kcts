@@ -17,6 +17,9 @@ importers:
       '@fontsource-variable/inter':
         specifier: 6.0.x
         version: 6.0.0
+      '@fontsource/poppins':
+        specifier: 6.0.x
+        version: 6.0.0
       '@react-three/fiber':
         specifier: 9.8.x
         version: 9.8.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.188.0)
@@ -580,6 +583,9 @@ packages:
 
   '@fontsource-variable/inter@6.0.0':
     resolution: {integrity: sha512-sMmOXLk3u91uicB3uoUosbHxmCsVDkUmoLLWerjtW84E7GM7+l7UWnL88QpLGBu+Q+LSVGRUAke1POLzaTCFng==}
+
+  '@fontsource/poppins@6.0.0':
+    resolution: {integrity: sha512-H1aENz9cCd0b5L5S/wFGo7/kyFzX0JpJ4jwjw3xpVstzbIKjnpgZ4oRmVx0ALn57+0OvrHq+0zf4e14ZiCO9TA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3546,6 +3552,8 @@ snapshots:
   '@floating-ui/utils@0.2.13': {}
 
   '@fontsource-variable/inter@6.0.0': {}
+
+  '@fontsource/poppins@6.0.0': {}
 
   '@img/colour@1.1.0':
     optional: true

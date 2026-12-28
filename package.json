@@ -19,6 +19,7 @@
 		"@astrojs/react": "7.1.x",
 		"@base-ui/react": "1.10.x",
 		"@fontsource-variable/inter": "6.0.x",
+		"@fontsource/poppins": "6.0.x",
 		"@react-three/fiber": "9.8.x",
 		"@tailwindcss/vite": "4.3.x",
 		"@types/react": "19.3.x",

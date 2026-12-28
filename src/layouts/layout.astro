@@ -1,6 +1,5 @@
 ---
 import '@/styles/global.css'
-import ThemeToggle from '@/components/themeToggle.tsx'
 import { defaultMeta, type Locale } from '@/i18n/meta'
 
 interface Props {
@@ -42,9 +41,8 @@ const canonical = Astro.site
 		</script>
 	</head>
 	<body
-		class="min-h-screen bg-background text-foreground font-sans antialiased"
+		class="min-h-screen bg-background text-foreground font-poppins antialiased"
 	>
 		<slot />
-		<ThemeToggle client:load lang={lang} />
 	</body>
 </html>

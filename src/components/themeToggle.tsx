@@ -1,18 +1,15 @@
 import { Moon, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { Locale } from '@/i18n/meta'
-import { cn } from '@/lib/utils'
+import { getTranslations } from '@/i18n/ui'
+import { Button } from './ui/button'
 
 interface Props {
 	lang?: Locale
 }
 
-const labels: Record<Locale, { toDark: string; toLight: string }> = {
-	es: { toDark: 'Cambiar a modo oscuro', toLight: 'Cambiar a modo claro' },
-	en: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
-}
-
 export default function ThemeToggle({ lang = 'es' }: Props) {
+	const t = getTranslations(lang)
 	const [dark, setDark] = useState(false)
 
 	useEffect(() => {
@@ -27,22 +24,17 @@ export default function ThemeToggle({ lang = 'es' }: Props) {
 		localStorage.setItem('theme', nextDark ? 'dark' : 'light')
 	}
 
-	const text = dark ? labels[lang].toLight : labels[lang].toDark
-
+	const text = t(dark ? 'themeToggle.toLight' : 'themeToggle.toDark')
 	return (
-		<button
-			type="button"
+		<Button
 			onClick={toggleTheme}
 			aria-label={text}
 			aria-pressed={dark}
 			title={text}
-			className={cn(
-				'fixed bottom-4 right-4 z-50 inline-flex size-10 items-center justify-center rounded-full',
-				'border border-border bg-card text-foreground shadow-sm transition-colors',
-				'hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-			)}
+			size="icon"
+			variant="outline"
 		>
-			{dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-		</button>
+			{dark ? <Sun /> : <Moon />}
+		</Button>
 	)
 }
