@@ -1,85 +1,50 @@
 ---
 import '@/styles/global.css'
 import ThemeToggle from '@/components/themeToggle.tsx'
-import { defaultMeta, getLocale, type Locale } from '@/i18n/meta'
+import { defaultMeta, type Locale } from '@/i18n/meta'
 
 interface Props {
-  title?: string
-  description?: string
+	lang: Locale
 }
 
-const { title, description } = Astro.props
-const lang: Locale = getLocale(Astro.currentLocale ?? Astro.params.lang)
+const lang: Locale = Astro.props.lang
 const meta = defaultMeta[lang]
 
-const pageTitle = title ?? meta.title
-const pageDescription = description ?? meta.description
 const canonical = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site).toString()
-  : undefined
+	? new URL(Astro.url.pathname, Astro.site).toString()
+	: undefined
 ---
 
 <!doctype html>
 <html lang={lang}>
-  <head>
-    <meta charset='utf-8' />
-    <meta
-      name='viewport'
-      content='width=device-width, initial-scale=1'
-    />
-    <link
-      rel='icon'
-      type='image/svg+xml'
-      href='/favicon.svg'
-    />
-    <meta
-      name='generator'
-      content={Astro.generator}
-    />
-    <title>{pageTitle}</title>
-    <meta
-      name='description'
-      content={pageDescription}
-    />
-    <meta
-      property='og:type'
-      content='website'
-    />
-    <meta
-      property='og:locale'
-      content={meta.ogLocale}
-    />
-    <meta
-      property='og:title'
-      content={pageTitle}
-    />
-    <meta
-      property='og:description'
-      content={pageDescription}
-    />
-    {canonical && (
-      <link
-        rel='canonical'
-        href={canonical}
-      />
-    )}
-    <script is:inline>
-      ;(() => {
-        const stored = localStorage.getItem('theme')
-        const prefersDark = window.matchMedia(
-          '(prefers-color-scheme: dark)'
-        ).matches
-        const dark = stored === 'dark' || (!stored && prefersDark)
-        document.documentElement.classList.toggle('dark', dark)
-        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
-      })()
-    </script>
-  </head>
-  <body class='min-h-screen bg-background text-foreground font-sans antialiased'>
-    <slot />
-    <ThemeToggle
-      client:load
-      lang={lang}
-    />
-  </body>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+		<meta name="generator" content={Astro.generator}>
+		<title>{meta.title}</title>
+		<meta name="description" content={meta.description}>
+		<meta property="og:type" content="website">
+		<meta property="og:locale" content={meta.ogLocale}>
+		<meta property="og:title" content={meta.title}>
+		<meta property="og:description" content={meta.description}>
+		{canonical && <link rel="canonical" href={canonical} />}
+		<script is:inline>
+		;(() => {
+			const stored = localStorage.getItem('theme')
+			const prefersDark = window.matchMedia(
+				'(prefers-color-scheme: dark)',
+			).matches
+			const dark = stored === 'dark' || (!stored && prefersDark)
+			document.documentElement.classList.toggle('dark', dark)
+			document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+		})()
+		</script>
+	</head>
+	<body
+		class="min-h-screen bg-background text-foreground font-sans antialiased"
+	>
+		<slot />
+		<ThemeToggle client:load lang={lang} />
+	</body>
 </html>
