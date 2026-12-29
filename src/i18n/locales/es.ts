@@ -6,4 +6,11 @@ export const es = {
 	'header.contact': 'Contacto',
 	'themeToggle.toDark': 'Cambiar a modo oscuro',
 	'themeToggle.toLight': 'Cambiar a modo claro',
+	'hero.title1': '¡Hola!,',
+	'hero.title2': 'Ingeniero de Sistemas',
+	'hero.title3': 'Desarrollador Fullstack',
+	'hero.title4': 'Bienvenido a mi portafolio',
+	'hero.greetings1': 'Muy buenos días ☀️',
+	'hero.greetings2': 'Muy buenas tardes 🌞',
+	'hero.greetings3': 'Muy buenas noches 🌙',
 } as const

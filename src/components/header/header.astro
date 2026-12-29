@@ -19,12 +19,12 @@ const anchors: { href: string; label: TranslationKey }[] = [
 ]
 ---
 
-<header class="fixed top-0 w-full flex justify-between p-2 px-4">
+<header class="fixed top-0 w-full flex justify-between items-center p-2 px-4">
 	<a href="#hero" class="text-xl font-bold">BryanAG</a>
 
-	<nav class="flex gap-4">
+	<nav class="hidden md:flex gap-4">
 		{anchors.map(({ href, label }) => (
-			<a {href} class="hover:underline">
+			<a {href} class="hover:underline text-sm">
 				{t(label)}
 			</a>
 		))}

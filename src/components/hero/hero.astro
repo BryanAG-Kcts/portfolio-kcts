@@ -1,0 +1,16 @@
+---
+import type { Locale } from '@/i18n/meta'
+import { HeroBackground } from './heroBackground'
+import { HeroTitles } from './heroTitles'
+
+interface Props {
+	lang: Locale
+}
+
+const { lang } = Astro.props
+---
+
+<section id="hero" class="relative h-screen flex items-center justify-center">
+	<HeroBackground />
+	<HeroTitles client:load lang={lang} />
+</section>
