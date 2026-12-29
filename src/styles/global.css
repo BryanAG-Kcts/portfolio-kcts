@@ -133,3 +133,63 @@
 		@apply font-sans;
 	}
 }
+
+.hero-cosmos-bg {
+	background-color: var(--background);
+	background-image:
+		radial-gradient(
+			circle at 72% 44%,
+			color-mix(in oklch, var(--primary) 11%, transparent),
+			transparent 44%
+		),
+		radial-gradient(
+			circle at 20% 76%,
+			color-mix(in oklch, var(--primary) 7%, transparent),
+			transparent 40%
+		);
+}
+
+.hero-cosmos-stars {
+	background-image:
+		radial-gradient(
+			circle,
+			color-mix(in oklch, var(--foreground) 22%, transparent) 1px,
+			transparent 1.4px
+		),
+		radial-gradient(
+			circle,
+			color-mix(in oklch, var(--foreground) 15%, transparent) 0.8px,
+			transparent 1.2px
+		);
+	background-size:
+		53px 53px,
+		97px 97px;
+	background-position:
+		7px 13px,
+		29px 41px;
+	transition: opacity 0.6s ease;
+}
+
+.hero-cosmos-bg:has([data-webgl-ready="true"]) .hero-cosmos-stars {
+	opacity: 0;
+}
+
+.hero-text-veil {
+	background: radial-gradient(
+		ellipse 78% 19% at 50% 50%,
+		color-mix(in oklch, var(--background) 86%, transparent) 0%,
+		color-mix(in oklch, var(--background) 46%, transparent) 52%,
+		transparent 100%
+	);
+}
+
+@media (min-width: 1024px) {
+	.hero-text-veil {
+		background: radial-gradient(
+			ellipse 38% 27% at 44% 50%,
+			color-mix(in oklch, var(--background) 84%, transparent) 0%,
+			color-mix(in oklch, var(--background) 44%, transparent) 52%,
+			transparent 100%
+		);
+	}
+}

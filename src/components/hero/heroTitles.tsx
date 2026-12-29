@@ -58,7 +58,7 @@ export function HeroTitles({ lang }: Props) {
 		'col-start-1 row-start-1 text-2xl font-bold motion-reduce:animate-none sm:text-3xl md:text-4xl lg:text-5xl'
 
 	return (
-		<div className="absolute w-full px-4 text-center">
+		<div className="pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-4 text-center">
 			<div className="mx-auto mb-1.5 grid place-items-center">
 				<p className="sr-only" aria-live="polite">
 					{activeText}

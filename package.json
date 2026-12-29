@@ -37,6 +37,7 @@
 	"devDependencies": {
 		"@astrojs/check": "0.9.x",
 		"@biomejs/biome": "2.6.x",
+		"@types/three": "0.188.0",
 		"shadcn": "4.24.x",
 		"typescript": "6.0.x"
 	}

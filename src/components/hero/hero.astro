@@ -10,7 +10,15 @@ interface Props {
 const { lang } = Astro.props
 ---
 
-<section id="hero" class="relative h-screen flex items-center justify-center">
-	<HeroBackground />
+<section
+	id="hero"
+	class="hero-cosmos-bg relative flex min-h-svh items-center justify-center overflow-hidden"
+>
+	<div
+		aria-hidden="true"
+		class="hero-cosmos-stars pointer-events-none absolute inset-0"
+	/>
+
+	<HeroBackground client:only="react" lang={lang} />
 	<HeroTitles client:load lang={lang} />
 </section>
