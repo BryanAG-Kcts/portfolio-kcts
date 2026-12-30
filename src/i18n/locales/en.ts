@@ -33,4 +33,10 @@ export const en = {
 	'hero.paletteSolar': 'Solar',
 	'hero.paletteAurora': 'Aurora',
 	'hero.paletteOrbit': 'Orbit',
-} satisfies Record<keyof typeof es, string>
+	'statsCards.title': 'Stats',
+	'statsCards.desc': '🌵 Quick facts',
+	'statsCards.projects': 'Projects completed',
+	'statsCards.experience': 'Years of experience',
+	'statsCards.technologies': 'Technologies learned',
+	'statsCards.certificates': 'Certificates and courses completed',
+} satisfies Record<keyof typeof es, string>

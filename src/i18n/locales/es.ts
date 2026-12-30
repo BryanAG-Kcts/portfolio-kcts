@@ -31,4 +31,10 @@ export const es = {
 	'hero.paletteSolar': 'Solar',
 	'hero.paletteAurora': 'Aurora',
 	'hero.paletteOrbit': 'Órbita',
+	'statsCards.title': 'Estadísticas',
+	'statsCards.desc': '🌵 Datos rápidos',
+	'statsCards.projects': 'Proyectos realizados',
+	'statsCards.experience': 'Años de experiencia',
+	'statsCards.technologies': 'Tecnologías adquiridas',
+	'statsCards.certificates': 'Certificados y cursos aprobados',
 } as const
