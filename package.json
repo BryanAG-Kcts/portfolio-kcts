@@ -28,6 +28,7 @@
 		"class-variance-authority": "0.7.x",
 		"cn": "0.5.x",
 		"lucide-react": "1.96.x",
+		"motion": "^15.0.3",
 		"react": "19.3.x",
 		"react-dom": "19.3.x",
 		"tailwindcss": "4.3.x",

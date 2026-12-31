@@ -2,6 +2,7 @@
 import Header from '@/components/header/header.astro'
 import type { Locale } from '@/i18n/meta'
 import Layout from '@/layouts/layout.astro'
+import Experience from './experience/experience.astro'
 import Hero from './hero/hero.astro'
 import StatsCards from './statsCards/statsCards.astro'
 
@@ -16,4 +17,5 @@ const { lang } = Astro.props
 	<Header lang={lang} />
 	<Hero lang={lang} />
 	<StatsCards lang={lang} />
+	<Experience lang={lang} />
 </Layout>

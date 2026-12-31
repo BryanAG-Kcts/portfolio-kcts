@@ -39,4 +39,6 @@ export const en = {
 	'statsCards.experience': 'Years of experience',
 	'statsCards.technologies': 'Technologies learned',
 	'statsCards.certificates': 'Certificates and courses completed',
-} satisfies Record<keyof typeof es, string>
+	'experience.title': 'Achievements & Experience',
+	'experience.desc': '💼 My career path',
+} satisfies Record<keyof typeof es, string>

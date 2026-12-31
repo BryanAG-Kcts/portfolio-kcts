@@ -37,4 +37,6 @@ export const es = {
 	'statsCards.experience': 'Años de experiencia',
 	'statsCards.technologies': 'Tecnologías adquiridas',
 	'statsCards.certificates': 'Certificados y cursos aprobados',
+	'experience.title': 'Logros y Experiencia',
+	'experience.desc': '💼 Trayectoria de mi carrera',
 } as const
