@@ -14,4 +14,18 @@ const experience = defineCollection({
 	}),
 })
 
-export const collections = { experience }
+const projects = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+	schema: ({ image }) =>
+		z.object({
+			lang: z.enum(['es', 'en']),
+			order: z.number(),
+			name: z.string(),
+			description: z.string(),
+			image: image(),
+			tech: z.array(z.string()).default([]),
+			link: z.string().url().optional(),
+		}),
+})
+
+export const collections = { experience, projects }

@@ -39,4 +39,12 @@ export const es = {
 	'statsCards.certificates': 'Certificados y cursos aprobados',
 	'experience.title': 'Logros y Experiencia',
 	'experience.desc': '💼 Trayectoria de mi carrera',
+	'projects.title': 'Proyectos y Creaciones',
+	'projects.desc': '🧱 Lo que he construido',
+	'projects.selectProject': 'Selecciona un proyecto',
+	'projects.listLabel': 'Lista de proyectos',
+	'projects.previewAlt': 'Vista previa del proyecto {name}',
+	'projects.navHint': 'Tip: usa ↑ ↓ para navegar.',
+	'projects.techLabel': 'Tecnologías',
+	'projects.openProject': 'Ver proyecto',
 } as const

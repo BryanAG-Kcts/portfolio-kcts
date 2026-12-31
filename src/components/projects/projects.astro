@@ -1,0 +1,35 @@
+﻿---
+import { getCollection } from 'astro:content'
+import type { Locale } from '@/i18n/meta'
+import { getTranslations } from '@/i18n/ui'
+import SectionLayout from '@/layouts/sectionLayout.astro'
+import ProjectsShowcase from './projectsShowcase'
+
+interface Props {
+	lang: Locale
+}
+
+const { lang } = Astro.props
+const t = getTranslations(lang)
+
+const entries = (
+	await getCollection('projects', ({ data }) => data.lang === lang)
+).sort((a, b) => a.data.order - b.data.order)
+
+const projects = entries.map((entry) => ({
+	id: entry.id,
+	name: entry.data.name,
+	description: entry.data.description,
+	image: entry.data.image.src,
+	tech: entry.data.tech,
+	link: entry.data.link,
+}))
+---
+
+<SectionLayout
+	id="projects"
+	title={t('projects.title')}
+	desc={t('projects.desc')}
+>
+	<ProjectsShowcase client:visible projects={projects} lang={lang} />
+</SectionLayout>

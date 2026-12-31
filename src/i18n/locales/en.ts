@@ -1,4 +1,4 @@
-import type { es } from './es'
+﻿import type { es } from './es'
 
 export const en = {
 	'header.experience': 'Experience',
@@ -41,4 +41,12 @@ export const en = {
 	'statsCards.certificates': 'Certificates and courses completed',
 	'experience.title': 'Achievements & Experience',
 	'experience.desc': '💼 My career path',
+	'projects.title': 'Projects & Builds',
+	'projects.desc': '🧱 What I have built',
+	'projects.selectProject': 'Select a project',
+	'projects.listLabel': 'Project list',
+	'projects.previewAlt': 'Preview of {name} project',
+	'projects.navHint': 'Tip: use ↑ ↓ to navigate.',
+	'projects.techLabel': 'Technologies',
+	'projects.openProject': 'View project',
 } satisfies Record<keyof typeof es, string>
