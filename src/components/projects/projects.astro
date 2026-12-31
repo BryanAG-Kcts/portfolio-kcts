@@ -30,6 +30,7 @@ const projects = entries.map((entry) => ({
 	id="projects"
 	title={t('projects.title')}
 	desc={t('projects.desc')}
+	size='lg'
 >
 	<ProjectsShowcase client:visible projects={projects} lang={lang} />
 </SectionLayout>
