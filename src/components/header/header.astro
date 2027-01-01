@@ -2,6 +2,7 @@
 import type { Locale } from '@/i18n/meta'
 import { getTranslations, type TranslationKey } from '@/i18n/ui'
 import { cn } from '@/lib/utils'
+import LanguageSwitcher from '../languageSwitcher.astro'
 import ThemeToggle from '../themeToggle.astro'
 import { buttonVariants } from '../ui/button'
 
@@ -17,6 +18,7 @@ const anchors: { href: string; label: TranslationKey }[] = [
 	{ href: '#projects', label: 'header.projects' },
 	{ href: '#technologies', label: 'header.technologies' },
 	{ href: '#about', label: 'header.aboutMe' },
+	{ href: '#certificates', label: 'header.certificates' },
 ]
 ---
 
@@ -41,7 +43,7 @@ const anchors: { href: string; label: TranslationKey }[] = [
 			<a
 				{href}
 				data-nav-link
-				class="relative rounded-full px-3 py-1.5 text-sm text-muted-foreground outline-none transition-[color,scale] duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-95 aria-[current]:text-foreground"
+				class="relative whitespace-nowrap rounded-full px-2 py-1.5 text-sm lg:px-3 text-muted-foreground outline-none transition-[color,scale] duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-95 aria-[current]:text-foreground"
 			>
 				{t(label)}
 			</a>
@@ -59,7 +61,10 @@ const anchors: { href: string; label: TranslationKey }[] = [
 		>
 			{t('header.contact')}
 		</a>
-		<ThemeToggle lang={lang} />
+		<div class="flex items-center gap-2">
+			<LanguageSwitcher lang={lang} />
+			<ThemeToggle lang={lang} />
+		</div>
 	</div>
 </header>
 
@@ -151,6 +156,15 @@ if (header && pill && nav) {
 					{ duration: 420, easing: 'ease-out' },
 				)
 			}
+		})
+	}
+
+	// Al cambiar de idioma se conserva la sección que se estaba viendo.
+	for (const link of header.querySelectorAll<HTMLAnchorElement>(
+		'[data-language-link]',
+	)) {
+		link.addEventListener('click', () => {
+			link.hash = active?.hash ?? ''
 		})
 	}
 

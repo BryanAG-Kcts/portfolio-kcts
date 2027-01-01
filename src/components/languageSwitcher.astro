@@ -1,0 +1,35 @@
+---
+import { type Locale, locales } from '@/i18n/meta'
+import { getLocalizedPath } from '@/i18n/routing'
+import { getTranslations } from '@/i18n/ui'
+import { buttonVariants } from './ui/button'
+
+interface Props {
+	lang: Locale
+}
+
+const { lang } = Astro.props
+
+// La etiqueta va en el idioma de destino, que es el que entiende quien lo busca.
+const options = locales
+	.filter((locale) => locale !== lang)
+	.map((locale) => ({
+		locale,
+		href: getLocalizedPath(Astro.url.pathname, locale),
+		label: getTranslations(locale)('languageSwitcher.switch'),
+	}))
+---
+
+{options.map(({ locale, href, label }) => (
+	<a
+		href={href}
+		lang={locale}
+		hreflang={locale}
+		aria-label={`${locale.toUpperCase()}: ${label}`}
+		title={label}
+		data-language-link
+		class={buttonVariants({ variant: 'outline', size: 'icon' })}
+	>
+		{locale.toUpperCase()}
+	</a>
+))}
