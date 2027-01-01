@@ -1,0 +1,51 @@
+---
+import { Moon, Sun } from 'lucide-react'
+import type { Locale } from '@/i18n/meta'
+import { getTranslations } from '@/i18n/ui'
+import { buttonVariants } from './ui/button'
+
+interface Props {
+	lang: Locale
+}
+
+const { lang } = Astro.props
+const t = getTranslations(lang)
+const toDark = t('themeToggle.toDark')
+---
+
+<button
+	type="button"
+	class={buttonVariants({ variant: 'outline', size: 'icon' })}
+	aria-label={toDark}
+	aria-pressed="false"
+	title={toDark}
+	data-theme-toggle
+	data-to-dark={toDark}
+	data-to-light={t('themeToggle.toLight')}
+>
+	<Sun className="hidden dark:block" aria-hidden="true" />
+	<Moon className="dark:hidden" aria-hidden="true" />
+</button>
+
+<script>
+const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')
+const root = document.documentElement
+
+if (button) {
+	const syncLabel = () => {
+		const dark = root.classList.contains('dark')
+		const label = (dark ? button.dataset.toLight : button.dataset.toDark) ?? ''
+		button.setAttribute('aria-pressed', String(dark))
+		button.setAttribute('aria-label', label)
+		button.title = label
+	}
+
+	button.addEventListener('click', () => {
+		const dark = root.classList.toggle('dark')
+		root.style.colorScheme = dark ? 'dark' : 'light'
+		localStorage.setItem('theme', dark ? 'dark' : 'light')
+		syncLabel()
+	})
+	syncLabel()
+}
+</script>

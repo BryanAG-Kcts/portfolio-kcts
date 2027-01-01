@@ -1,0 +1,117 @@
+---
+import type { Locale } from '@/i18n/meta'
+import { getTranslations } from '@/i18n/ui'
+
+interface Props {
+	lang: Locale
+}
+
+const { lang } = Astro.props
+const t = getTranslations(lang)
+
+const titles = [
+	t('hero.title1'),
+	t('hero.title2'),
+	t('hero.title3'),
+	t('hero.title4'),
+]
+---
+
+<div
+	class="pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-4 text-center"
+	data-hero-titles
+	data-morning={t('hero.greetings1')}
+	data-afternoon={t('hero.greetings2')}
+	data-evening={t('hero.greetings3')}
+>
+	<div class="mx-auto mb-1.5 grid place-items-center">
+		<p class="sr-only" aria-live="polite" data-hero-live>{titles[0]}</p>
+		{titles.map((title, index) => (
+			<p
+				aria-hidden="true"
+				data-hero-title
+				data-state={index === 0 ? 'initial' : undefined}
+				class="col-start-1 row-start-1 text-2xl font-bold sm:text-3xl md:text-4xl lg:text-5xl"
+			>
+				{title}
+			</p>
+		))}
+	</div>
+
+	<p class="text-sm sm:text-base">Bryan David Álvarez Galvis</p>
+</div>
+
+<style>
+[data-hero-title] {
+	opacity: 0;
+}
+
+[data-hero-title][data-state="initial"] {
+	opacity: 1;
+}
+
+[data-hero-title][data-state="active"] {
+	animation: hero-title-in 0.5s ease 0.5s both;
+}
+
+[data-hero-title][data-state="exit"] {
+	animation: hero-title-out 0.5s ease forwards;
+}
+
+@keyframes hero-title-in {
+	from {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes hero-title-out {
+	from {
+		opacity: 1;
+		transform: none;
+	}
+	to {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+}
+</style>
+
+<script>
+const SLIDE_INTERVAL_MS = 3000
+
+const root = document.querySelector<HTMLElement>('[data-hero-titles]')
+const live = root?.querySelector<HTMLElement>('[data-hero-live]')
+const titles = [
+	...(root?.querySelectorAll<HTMLElement>('[data-hero-title]') ?? []),
+]
+
+if (root && live && titles[0]) {
+	const { morning, afternoon, evening } = root.dataset
+	const hour = new Date().getHours()
+	let greeting = evening
+	if (hour >= 6 && hour < 12) greeting = morning
+	else if (hour >= 12 && hour < 19) greeting = afternoon
+
+	titles[0].textContent = `${titles[0].textContent?.trim()} ${greeting}`
+	live.textContent = titles[0].textContent
+
+	if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		let active = 0
+		setInterval(() => {
+			const next = (active + 1) % titles.length
+			titles.forEach((title, index) => {
+				if (index === next) title.dataset.state = 'active'
+				else if (index === active) title.dataset.state = 'exit'
+				else delete title.dataset.state
+			})
+			live.textContent = titles[next]?.textContent?.trim() ?? ''
+			active = next
+		}, SLIDE_INTERVAL_MS)
+	}
+}
+</script>

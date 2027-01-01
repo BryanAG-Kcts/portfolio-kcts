@@ -15,6 +15,8 @@ export const en = {
 	'hero.greetings1': 'Good morning ☀️',
 	'hero.greetings2': 'Good afternoon 🌞',
 	'hero.greetings3': 'Good evening 🌙',
+	'hero.activateScene': 'Tap to start the 3D scene',
+	'hero.loadingScene': 'Loading 3D scene…',
 	'hero.viewerLabel': 'Interactive 3D scene',
 	'hero.viewerExpandedLabel': 'Expanded 3D scene view',
 	'hero.keyboardHint':

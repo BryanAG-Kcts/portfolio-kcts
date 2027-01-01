@@ -17,6 +17,8 @@ const CAGE_SCALE = 1.36
 const CORE_RADIUS = 1.05
 const NODE_RADIUS = CORE_RADIUS * CAGE_SCALE
 const HIT_RADIUS = 2.52
+/** Tiempo que tardan en asentarse las transiciones con movimiento reducido. */
+const SETTLE_MS = 1200
 
 interface RingConfig {
 	id: string
@@ -165,6 +167,7 @@ interface OrbitalFigureProps {
 	gestureRef: RefObject<GestureState>
 	pointerRef: RefObject<PointerState>
 	hitTestRef: RefObject<((clientX: number, clientY: number) => boolean) | null>
+	wakeRef: RefObject<(() => void) | null>
 	onHoverChange: (hovered: boolean) => void
 }
 
@@ -180,10 +183,11 @@ export function OrbitalFigure({
 	gestureRef,
 	pointerRef,
 	hitTestRef,
+	wakeRef,
 	onHoverChange,
 }: OrbitalFigureProps) {
 	const viewport = useThree((state) => state.viewport)
-	const { camera, gl, raycaster } = useThree()
+	const { camera, gl, raycaster, invalidate } = useThree()
 
 	const rootGroupRef = useRef<THREE.Group>(null)
 	const scaleGroupRef = useRef<THREE.Group>(null)
@@ -331,6 +335,36 @@ export function OrbitalFigure({
 		}
 	}, [camera, gl, hitTestRef, raycaster])
 
+	const awakeUntilRef = useRef(0)
+	const wake = useCallback(() => {
+		awakeUntilRef.current = performance.now() + SETTLE_MS
+		invalidate()
+	}, [invalidate])
+
+	useEffect(() => {
+		wakeRef.current = wake
+		return () => {
+			wakeRef.current = null
+		}
+	}, [wake, wakeRef])
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: redibuja al cambiar cualquiera de estos valores
+	useEffect(() => {
+		wake()
+	}, [
+		wake,
+		palette,
+		dark,
+		reducedMotion,
+		zoom,
+		isExpanded,
+		pulseToken,
+		resetToken,
+		rotationNudge,
+		viewport.width,
+		viewport.height,
+	])
+
 	const elapsedRef = useRef(0)
 
 	useFrame((state, delta) => {
@@ -457,6 +491,7 @@ export function OrbitalFigure({
 
 		// 4. Autonomous kinetic motion, paused for reduced motion.
 		const now = performance.now()
+		if (reducedMotion && now < awakeUntilRef.current) state.invalidate()
 		const shouldIdle =
 			!reducedMotion &&
 			!isInteracting &&

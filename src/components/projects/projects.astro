@@ -1,4 +1,5 @@
 ﻿---
+import { getImage } from 'astro:assets'
 import { getCollection } from 'astro:content'
 import type { Locale } from '@/i18n/meta'
 import { getTranslations } from '@/i18n/ui'
@@ -16,21 +17,33 @@ const entries = (
 	await getCollection('projects', ({ data }) => data.lang === lang)
 ).sort((a, b) => a.data.order - b.data.order)
 
-const projects = entries.map((entry) => ({
-	id: entry.id,
-	name: entry.data.name,
-	description: entry.data.description,
-	image: entry.data.image.src,
-	tech: entry.data.tech,
-	link: entry.data.link,
-}))
+const IMAGE_WIDTHS = [480, 768, 1152]
+
+const projects = await Promise.all(
+	entries.map(async ({ id, data }) => {
+		const image = await getImage({
+			src: data.image,
+			format: 'webp',
+			width: Math.min(768, data.image.width),
+			widths: IMAGE_WIDTHS.filter((width) => width <= data.image.width),
+		})
+		return {
+			id,
+			name: data.name,
+			description: data.description,
+			image: { src: image.src, srcSet: image.srcSet.attribute },
+			tech: data.tech,
+			link: data.link,
+		}
+	}),
+)
 ---
 
 <SectionLayout
 	id="projects"
 	title={t('projects.title')}
 	desc={t('projects.desc')}
-	size='lg'
+	size="lg"
 >
 	<ProjectsShowcase client:visible projects={projects} lang={lang} />
 </SectionLayout>

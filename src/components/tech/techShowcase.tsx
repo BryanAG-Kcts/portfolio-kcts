@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 export interface TechItem {
 	id: string
 	name: string
+	/** URL del SVG. */
 	icon: string
 	color: string
 	level: string
@@ -21,11 +22,6 @@ export interface TechCategory {
 interface Props {
 	categories: TechCategory[]
 	lang: Locale
-}
-
-function iconSrc(icon: string) {
-	if (icon.startsWith('http://') || icon.startsWith('https://')) return icon
-	return `https://cdn.simpleicons.org/${icon}`
 }
 
 export default function TechShowcase({ categories, lang }: Props) {
@@ -121,8 +117,8 @@ export default function TechShowcase({ categories, lang }: Props) {
 									className="h-9 w-9 sm:h-11 sm:w-11 transition-colors duration-300"
 									style={{
 										backgroundColor: activeItem.color,
-										maskImage: `url(${iconSrc(activeItem.icon)})`,
-										WebkitMaskImage: `url(${iconSrc(activeItem.icon)})`,
+										maskImage: `url(${activeItem.icon})`,
+										WebkitMaskImage: `url(${activeItem.icon})`,
 										maskSize: 'contain',
 										WebkitMaskSize: 'contain',
 										maskRepeat: 'no-repeat',
@@ -217,8 +213,8 @@ export default function TechShowcase({ categories, lang }: Props) {
 											)}
 											style={{
 												backgroundColor: isActive ? item.color : undefined,
-												maskImage: `url(${iconSrc(item.icon)})`,
-												WebkitMaskImage: `url(${iconSrc(item.icon)})`,
+												maskImage: `url(${item.icon})`,
+												WebkitMaskImage: `url(${item.icon})`,
 												maskSize: 'contain',
 												WebkitMaskSize: 'contain',
 												maskRepeat: 'no-repeat',

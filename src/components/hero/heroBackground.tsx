@@ -65,6 +65,8 @@ import { OrbitalFigure, SceneEnvironment } from './orbitalFigure'
 import { StarField } from './starField'
 
 const CAMERA_CONFIG = { position: CAMERA_POSITION, fov: CAMERA_FOV }
+const DPR_FULL: [number, number] = [1, 1.75]
+const DPR_COMPACT: [number, number] = [1, 1.25]
 const GL_CONFIG = {
 	antialias: true,
 	alpha: true,
@@ -115,8 +117,13 @@ export function HeroBackground({ lang }: HeroBackgroundProps) {
 	const hitTestRef = useRef<
 		((clientX: number, clientY: number) => boolean) | null
 	>(null)
+	// Con movimiento reducido el canvas solo dibuja cuando se le pide.
+	const wakeRef = useRef<(() => void) | null>(null)
 	const draggingStateRef = useRef(false)
 
+	const [compact] = useState(
+		() => window.matchMedia('(max-width: 767px)').matches,
+	)
 	const [paletteIndex, setPaletteIndex] = useState(0)
 	const [zoom, setZoom] = useState(DEFAULT_ZOOM)
 	const [pulseToken, setPulseToken] = useState(0)
@@ -298,6 +305,7 @@ export function HeroBackground({ lang }: HeroBackgroundProps) {
 		pointerRef.current.y = -((clientY - rect.top) / rect.height) * 2 + 1
 		pointerRef.current.active = true
 		pointerRef.current.pointerType = pointerType
+		wakeRef.current?.()
 	}
 
 	const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -499,6 +507,7 @@ export function HeroBackground({ lang }: HeroBackgroundProps) {
 			pointerRef.current.active = false
 		}
 
+		wakeRef.current?.()
 		if (shouldActivate) activateFigure()
 	}
 
@@ -506,6 +515,7 @@ export function HeroBackground({ lang }: HeroBackgroundProps) {
 		const gesture = gestureRef.current
 		if (!gesture.pointers.has(event.pointerId)) {
 			pointerRef.current.active = false
+			wakeRef.current?.()
 		}
 	}
 
@@ -546,6 +556,7 @@ export function HeroBackground({ lang }: HeroBackgroundProps) {
 		}
 	}
 
+	const activeFrameloop = reducedMotion ? 'demand' : 'always'
 	const cursorClass = isDragging
 		? 'cursor-grabbing'
 		: isHovered
@@ -593,8 +604,8 @@ export function HeroBackground({ lang }: HeroBackgroundProps) {
 				<SceneErrorBoundary>
 					<Canvas
 						camera={CAMERA_CONFIG}
-						dpr={[1, 1.75]}
-						frameloop={inView ? 'always' : 'never'}
+						dpr={compact ? DPR_COMPACT : DPR_FULL}
+						frameloop={inView ? activeFrameloop : 'never'}
 						gl={GL_CONFIG}
 						onCreated={({ gl }) => {
 							gl.setClearColor(0x000000, 0)
@@ -628,6 +639,7 @@ export function HeroBackground({ lang }: HeroBackgroundProps) {
 						/>
 						<StarField
 							dark={dark}
+							compact={compact}
 							reducedMotion={reducedMotion}
 							pointerRef={pointerRef}
 						/>
@@ -644,6 +656,7 @@ export function HeroBackground({ lang }: HeroBackgroundProps) {
 								gestureRef={gestureRef}
 								pointerRef={pointerRef}
 								hitTestRef={hitTestRef}
+								wakeRef={wakeRef}
 								onHoverChange={setIsHovered}
 							/>
 						)}

@@ -1,0 +1,229 @@
+{
+  "skills": {
+    "ahrefs-research": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "22f5f31199c93c4ea353dbd23f4a95d9f44982ff1553c28e52d10f6d24224570",
+      "skillPath": "seo/ahrefs-research/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "ai-seo-report": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "8896ab95d1fbb5e34bac1d4da77a4008d881514b9b52788f9b6bde3d32ee9795",
+      "skillPath": "seo/ai-seo-report/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "aiseotracker": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "ce835aa66b71bedc40bf12e6739d66afa1b07ede8a43a0a94c10e7e1974fdd22",
+      "skillPath": "seo/aiseotracker/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "awesome-tools": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "014bef15a2ff70514a9a3516ddf85ea9a75836485c6fc290fb7a5166aa2ce465",
+      "skillPath": "seo/awesome-tools/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "blitz-copy": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "456f3bc0d2272fb0c4b8b91d34d44704b5a80aed8bae9b73a318529ac92a6247",
+      "skillPath": "copywriting/blitz-copy/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "blitz-seo": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "a794897ef00502629b7baf5deee24338d8629a30eb973a8ea106feda5a62b271",
+      "skillPath": "seo/blitz-seo/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "block-ai-scrapers": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "b9ed0f2a9b45ed755dae771c8175731c69124a6520948d73b760d9915bd1f704",
+      "skillPath": "seo/block-ai-scrapers/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "blog-refresher": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "5f9bcc47dc0b228dba525c6e4f82481bbae7b01942a2da1ae0adbe8f4d7e2f66",
+      "skillPath": "seo/blog-refresher/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "content-coverage": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "cbb5e57e907dc4c2a0f8be84369bf0b64a9ac5642a3fcea2cda225d1e0c18218",
+      "skillPath": "seo/content-coverage/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "customer-journey": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "fc6a590947ff7cf87ddb0ba2a5e53b39bfbab266c7c4748ef1b72e294f32ec93",
+      "skillPath": "marketing/customer-journey/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "dataforseo-serp": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "87dc07562e676e8c83d4ee90ee37d8f7d1e61b75756540083e6fbf7b38c8a2b5",
+      "skillPath": "seo/dataforseo-serp/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "diff-marketing": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "7e033244ba82225df5290c18e20e7c0f88598aa81406b3a68a710a7f61e59b9a",
+      "skillPath": "marketing/diff-marketing/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "directory-submissions": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "988c9d777c21d05f3f4a76f2d42cad0c8114aab7b36efdb94e7096393d5fb962",
+      "skillPath": "seo/directory-submissions/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "domain-migration": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "7a1c18618d082a456b450c9cb9cc9c1d5399965afc8df813a9e4505566f235fb",
+      "skillPath": "seo/domain-migration/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "google-search-console": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "4dbbf5c3ab7364eef223a8faf4cc295b51ddc49e4c1bfcdfd9b9635025162359",
+      "skillPath": "seo/google-search-console/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "honest-link-outreach": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "e0e18be4ebc92fa342f4e1c90716dbbc578f4f215bc4ad41419ef1ad39fc850d",
+      "skillPath": "seo/honest-link-outreach/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "internal-linking": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "d9d93b9fb63475a1a61c74f332e76d19a9c99eba406d527c8b6426f6432a356e",
+      "skillPath": "seo/internal-linking/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "intro": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "afa1a2655b61003b7bbfa74df5856608f3514277fa33203987a55daa08fa91de",
+      "skillPath": "content/intro/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "linkdr": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "35e64ef989174bbd538163428fb9660098f42f06d0198e87647aa3451deb4677",
+      "skillPath": "seo/linkdr/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "on-page": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "59a96374af292be40cb34754dbad88bdd7ca018f4582919954033b463e1f2e5c",
+      "skillPath": "seo/on-page/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "parasite-and-pr": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "92e89be2e3a96e0e3ac32f188df03c6fad97479892b1d5409c1c4ddeba32f600",
+      "skillPath": "marketing/parasite-and-pr/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "proof-kb": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "10d145477b9040ff34468684c9f5038f89f159b009cfbc8d384a6a01a3481130",
+      "skillPath": "seo/proof-kb/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "reddit-serp": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "8bea8090bf50f06c217e211ff485c6566c1618626329caa61fc2827cdb3ff13a",
+      "skillPath": "seo/reddit-serp/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "scribiz": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "99a20e6ed7d16981b086a4b2a6e679d36808fdee70d6acb54683622766f1cb5f",
+      "skillPath": "content/scribiz/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-autopilot": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "a6fd7f3f65147d7989e3d31496a662b1df589ed24a40542e91d562364fd08a49",
+      "skillPath": "seo/seo-autopilot/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-blog-images": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "db199593600bd8df9b48062510910613aa5e284741d559e320c4cc5465dc90cc",
+      "skillPath": "content/seo-blog-images/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-roast": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "67948335039dc4afcc187bb2a5fc78b537ed0f8efe97312e51401c3a63369456",
+      "skillPath": "seo/seo-roast/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "seo-title-optimization": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "94602970242063f0391812cb7b3b0242ab5f889a4aecd74ebbce33737e4a2f2e",
+      "skillPath": "seo/seo-title-optimization/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "understand-customers": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "ce93ed2afefcfed41e9254b5b10199e17ab98d8f3d52dbdadbbfa472e2516fb5",
+      "skillPath": "copywriting/understand-customers/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "unslop-seo": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "c3ebdceb145ac6a6da2be16fdd99a7596ff29524a19f4730c439e00e36777005",
+      "skillPath": "content/unslop-seo/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "vs-and-alternatives": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "45474ba263769fc66618c475ba94ddb51e1eabe9f6e74ed3b0c94af11327b476",
+      "skillPath": "seo/vs-and-alternatives/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    },
+    "youtube-seo": {
+      "commit": "2a9cbc690e88c286841500484602b854fc593de1",
+      "computedHash": "15f1bff9b1cf7f056a6ede23e4123f5324cbcfb4b849f11280bb63822abdba2e",
+      "skillPath": "content/youtube-seo/SKILL.md",
+      "source": "Illyism/seo-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

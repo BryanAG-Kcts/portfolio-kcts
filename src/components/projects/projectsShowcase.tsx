@@ -10,7 +10,7 @@ export interface Project {
 	id: string
 	name: string
 	description: string
-	image: string
+	image: { src: string; srcSet: string }
 	tech: string[]
 	link?: string
 }
@@ -187,8 +187,10 @@ export default function ProjectsShowcase({ projects, lang }: Props) {
 							/>
 							<img
 								ref={imageRef}
-								key={active.image}
-								src={active.image}
+								key={active.image.src}
+								srcSet={active.image.srcSet}
+								sizes="(min-width: 1280px) 660px, (min-width: 1024px) 53vw, calc(100vw - 2rem)"
+								src={active.image.src}
 								alt={t('projects.previewAlt').replace('{name}', active.name)}
 								width={1200}
 								height={900}

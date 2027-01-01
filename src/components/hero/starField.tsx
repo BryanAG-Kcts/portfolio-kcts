@@ -132,11 +132,18 @@ function createLayerData(
 
 interface StarFieldProps {
 	dark: boolean
+	/** Menos estrellas, para pantallas pequeñas. */
+	compact: boolean
 	reducedMotion: boolean
 	pointerRef: RefObject<PointerState>
 }
 
-export function StarField({ dark, reducedMotion, pointerRef }: StarFieldProps) {
+export function StarField({
+	dark,
+	compact,
+	reducedMotion,
+	pointerRef,
+}: StarFieldProps) {
 	const tiltGroupRef = useRef<THREE.Group>(null)
 	const layerGroupsRef = useRef<(THREE.Group | null)[]>([])
 	const materialRefs = useRef<(THREE.PointsMaterial | null)[]>([])
@@ -147,12 +154,12 @@ export function StarField({ dark, reducedMotion, pointerRef }: StarFieldProps) {
 				...config,
 				...createLayerData(
 					config.seed,
-					config.count,
+					compact ? Math.round(config.count * 0.4) : config.count,
 					config.minRadius,
 					config.maxRadius,
 				),
 			})),
-		[],
+		[compact],
 	)
 
 	const texture = useMemo(() => createStarTexture(), [])
