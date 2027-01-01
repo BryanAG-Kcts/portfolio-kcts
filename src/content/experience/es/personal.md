@@ -4,7 +4,7 @@ lang: es
 order: 3
 title: Ingeniero de sistemas
 company: Universidad Francisco de Paula Santander Ocaña
-date: 2021 - 2027
+date: 2022 - 2027
 tags:
 - Internacional
 - Eventos

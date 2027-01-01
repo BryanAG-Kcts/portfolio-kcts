@@ -3,7 +3,7 @@ lang: en
 order: 2
 title: Fullstack Developer
 company: Sport Koki (Freelance)
-date: '2020'
+date: '2024'
 tags:
   - React
   - NextJS

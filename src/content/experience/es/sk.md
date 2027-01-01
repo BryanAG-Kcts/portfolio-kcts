@@ -4,7 +4,7 @@ lang: es
 order: 2
 title: Desarrollador Fullstack
 company: Sport Koki (Freelance)
-date: '2020'
+date: '2024'
 tags:
 - React
 - NextJS

@@ -62,4 +62,37 @@ export const es = {
 	'tech.level.comfortable': 'Me siento cómodo',
 	'tech.selectHint':
 		'Selecciona una tecnología para ver el detalle. Puedes moverte usando ↑ ↓ o → ←',
+	'about.title': 'Conóceme mejor',
+	'about.desc': '👋 Mis principios',
+	'about.bio1': 'Soy Bryan, desarrollador fullstack de Ocaña, Colombia.',
+	'about.bio2':
+		'Estoy por terminar Ingeniería de Sistemas y trabajo desarrollando y modernizando aplicaciones en mi universidad. Estas son las ideas que guían mi forma de trabajar.',
+	'about.cv': 'Ver mi CV',
+	'about.contact': 'Hablemos',
+	'about.mapLabel': 'Constelación de mis principios',
+	'about.hint':
+		'Cada estrella es uno de mis principios. Pulsa una para descubrirla y completa la constelación.',
+	'about.progress': 'estrellas descubiertas',
+	'about.complete':
+		'✨ Completaste Casiopea. Ahora ya sabes cómo trabajo, ¿hablamos?',
+	'about.curiosity.name': 'Curiosidad',
+	'about.curiosity.title': 'Nunca dejo de aprender',
+	'about.curiosity.text':
+		'Me gusta formarme por mi cuenta, y probar lo aprendido en proyectos propios.',
+	'about.care.name': 'Cuidado',
+	'about.care.title': 'Cuido lo que ya existe',
+	'about.care.text':
+		'Un buen software también se mantiene. Realizo migraciones, actualizo dependencias, refactorizo y refuerzo su seguridad.',
+	'about.performance.name': 'Rendimiento',
+	'about.performance.title': 'Lo rápido se nota',
+	'about.performance.text':
+		'En Sport Koki reduje los tiempos de carga hasta un 70 % optimizando contenido estático y usando SSR.',
+	'about.openness.name': 'Apertura',
+	'about.openness.title': 'Otras miradas me hacen mejor',
+	'about.openness.text':
+		'Viajé a Tehuacán, México, por movilidad académica. Compartir con otras culturas y disciplinas amplía mi forma de resolver problemas.',
+	'about.impact.name': 'Impacto',
+	'about.impact.title': 'Construyo para mi entorno',
+	'about.impact.text':
+		'Mi proyecto de grado, Explora Ocaña, ayuda a descubrir la oferta turística y cultural de mi ciudad.',
 } as const

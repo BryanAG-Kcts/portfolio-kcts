@@ -64,4 +64,37 @@ export const en = {
 	'tech.level.comfortable': 'Comfortable with it',
 	'tech.selectHint':
 		'Select a technology to see details. You can move using ↑ ↓ or → ←',
+	'about.title': 'Get to know me',
+	'about.desc': '👋 My principles',
+	'about.bio1': "I'm Bryan, a fullstack developer from Ocaña, Colombia.",
+	'about.bio2':
+		"I'm about to finish my Systems Engineering degree, and I build and modernize applications at my university. These are the ideas that guide the way I work.",
+	'about.cv': 'View my CV',
+	'about.contact': "Let's talk",
+	'about.mapLabel': 'Constellation of my principles',
+	'about.hint':
+		'Each star is one of my principles. Select one to discover it and complete the constellation.',
+	'about.progress': 'stars discovered',
+	'about.complete':
+		'✨ You completed Cassiopeia. Now you know how I work, shall we talk?',
+	'about.curiosity.name': 'Curiosity',
+	'about.curiosity.title': 'I never stop learning',
+	'about.curiosity.text':
+		'I enjoy learning on my own, from Oracle SQL to clean architecture, and trying it out in personal projects like Kcts ground or this portfolio.',
+	'about.care.name': 'Care',
+	'about.care.title': 'I look after what already exists',
+	'about.care.text':
+		'Good software is also maintained. At my university I migrate applications from React Native to Expo, update dependencies, refactor and strengthen their security.',
+	'about.performance.name': 'Performance',
+	'about.performance.title': 'People notice speed',
+	'about.performance.text':
+		'The time of the people who use my products matters. At Sport Koki I cut load times by up to 70% by optimizing static content and using SSR.',
+	'about.openness.name': 'Openness',
+	'about.openness.title': 'Other perspectives make me better',
+	'about.openness.text':
+		'I traveled to Tehuacán, Mexico, for academic mobility and to take part in Innovatec. Sharing with other cultures and disciplines broadens how I solve problems.',
+	'about.impact.name': 'Impact',
+	'about.impact.title': 'I build for my community',
+	'about.impact.text':
+		'I want technology to be useful to the people around me. That is why my degree project, Explora Ocaña, helps people discover what my city offers in tourism and culture.',
 } satisfies Record<keyof typeof es, string>

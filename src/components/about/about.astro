@@ -1,0 +1,51 @@
+---
+import { ArrowDown, FileText } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
+import type { Locale } from '@/i18n/meta'
+import { getTranslations } from '@/i18n/ui'
+import SectionLayout from '@/layouts/sectionLayout.astro'
+import { cn } from '@/lib/utils'
+import PrinciplesConstellation from './principlesConstellation'
+
+interface Props {
+	lang: Locale
+}
+
+const lang = Astro.props.lang
+const t = getTranslations(lang)
+
+const cvHref = encodeURI(`/Bryan Alvarez CV (${lang.toUpperCase()}).pdf`)
+---
+
+<SectionLayout id="about" title={t('about.title')} desc={t('about.desc')}>
+	<div
+		class="grid items-center gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10"
+	>
+		<div class="flex flex-col gap-6">
+			<div class="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+				<p class="text-lg text-foreground">{t('about.bio1')}</p>
+				<p>{t('about.bio2')}</p>
+			</div>
+			<div class="flex flex-wrap gap-3">
+				<a
+					href={cvHref}
+					target="_blank"
+					rel="noopener"
+					class={buttonVariants({ size: 'lg' })}
+				>
+					<FileText aria-hidden="true" />
+					{t('about.cv')}
+				</a>
+				<a
+					href="#contact"
+					class={cn(buttonVariants({ variant: 'outline', size: 'lg' }))}
+				>
+					{t('about.contact')}
+					<ArrowDown aria-hidden="true" />
+				</a>
+			</div>
+		</div>
+
+		<PrinciplesConstellation client:visible lang={lang} />
+	</div>
+</SectionLayout>
