@@ -95,4 +95,10 @@ export const es = {
 	'about.impact.title': 'Construyo para mi entorno',
 	'about.impact.text':
 		'Mi proyecto de grado, Explora Ocaña, ayuda a descubrir la oferta turística y cultural de mi ciudad.',
+	'footer.title': '¡Hablemos!',
+	'footer.desc': '📬 Contáctame',
+	'footer.text':
+		'¿Tienes una idea, una oportunidad o solo quieres saludar? Escríbeme por donde prefieras.',
+	'footer.email': 'Correo',
+	'footer.backToTop': 'Volver arriba',
 } as const

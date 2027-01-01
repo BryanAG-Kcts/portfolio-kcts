@@ -1,0 +1,122 @@
+---
+import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react'
+import GitHub from '@/assets/logos/github.svg'
+import LinkedIn from '@/assets/logos/linkedin.svg'
+import type { Locale } from '@/i18n/meta'
+import { getTranslations } from '@/i18n/ui'
+import SectionLayout from '@/layouts/sectionLayout.astro'
+import FooterScene from './footerScene'
+
+interface Props {
+	lang: Locale
+}
+
+const { lang } = Astro.props
+const t = getTranslations(lang)
+const year = new Date().getFullYear()
+
+const links = [
+	{
+		name: t('footer.email'),
+		handle: 'bryanalvarezg.kcts@gmail.com',
+		href: 'mailto:bryanalvarezg.kcts@gmail.com',
+		icon: Mail,
+	},
+	{
+		name: 'LinkedIn',
+		handle: 'bryanag-kcts',
+		href: 'https://www.linkedin.com/in/bryanag-kcts/',
+		icon: LinkedIn,
+		external: true,
+	},
+	{
+		name: 'GitHub',
+		handle: 'bryanag-kcts',
+		href: 'https://github.com/bryanag-kcts',
+		icon: GitHub,
+		external: true,
+	},
+]
+---
+
+<footer
+	id="contact"
+	class="relative mt-10 touch-pan-y touch-pinch-zoom overflow-hidden border-t border-border/70"
+>
+	<div
+		class="hero-cosmos-stars pointer-events-none absolute inset-0 mask-b-from-20% mask-b-to-60% opacity-50"
+		aria-hidden="true"
+	></div>
+
+	<FooterScene client:visible={{ rootMargin: '300px' }} />
+
+	<div class="relative">
+		<SectionLayout title={t('footer.title')} desc={t('footer.desc')}>
+			<p class="mx-auto mb-8 max-w-xl text-center text-muted-foreground">
+				{t('footer.text')}
+			</p>
+
+			<ul class="grid gap-3 md:grid-cols-3">
+				{links.map(({ name, handle, href, icon: Icon, external }) => (
+					<li>
+						<a
+							{href}
+							target={external ? '_blank' : undefined}
+							rel={external ? 'noopener noreferrer' : undefined}
+							class="contact-link group flex items-center gap-4 rounded-2xl border border-border/70 bg-card p-4 outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+						>
+							<Icon class="size-6 shrink-0" aria-hidden="true" />
+							<span class="min-w-0 flex-1">
+								<span class="block font-medium">{name}</span>
+								<span class="block truncate text-xs text-muted-foreground">
+									{handle}
+								</span>
+							</span>
+							<ArrowUpRight
+								className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+								aria-hidden="true"
+							/>
+						</a>
+					</li>
+				))}
+			</ul>
+
+			<div
+				class="mt-64 flex items-center justify-between gap-4 text-sm text-muted-foreground"
+			>
+				<p class="rounded-full bg-background/85 px-3 py-1">© {year} BryanAG</p>
+				<a
+					href="#hero"
+					class="flex items-center gap-1.5 rounded-full bg-background/85 px-3 py-1 hover:text-foreground hover:underline"
+				>
+					{t('footer.backToTop')}
+					<ArrowUp className="size-4" aria-hidden="true" />
+				</a>
+			</div>
+		</SectionLayout>
+	</div>
+</footer>
+
+<style>
+/* Resalta las redes un instante al llegar desde un enlace a #contact. */
+@media (prefers-reduced-motion: no-preference) {
+	#contact:target .contact-link {
+		animation: contact-highlight 1.2s ease-out 0.5s;
+	}
+
+	#contact:target li:nth-child(2) .contact-link {
+		animation-delay: 0.65s;
+	}
+
+	#contact:target li:nth-child(3) .contact-link {
+		animation-delay: 0.8s;
+	}
+}
+
+@keyframes contact-highlight {
+	30% {
+		border-color: var(--foreground);
+		box-shadow: 0 0 24px color-mix(in oklch, var(--foreground) 25%, transparent);
+	}
+}
+</style>

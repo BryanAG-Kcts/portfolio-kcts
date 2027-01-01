@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/meta'
 import Layout from '@/layouts/layout.astro'
 import About from './about/about.astro'
 import Experience from './experience/experience.astro'
+import Footer from './footer/footer.astro'
 import Hero from './hero/hero.astro'
 import Projects from './projects/projects.astro'
 import StatsCards from './statsCards/statsCards.astro'
@@ -24,4 +25,5 @@ const { lang } = Astro.props
 	<Projects lang={lang} />
 	<Tech lang={lang} />
 	<About lang={lang} />
+	<Footer lang={lang} />
 </Layout>

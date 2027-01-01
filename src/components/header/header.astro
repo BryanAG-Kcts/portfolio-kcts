@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '@/i18n/meta'
 import { getTranslations, type TranslationKey } from '@/i18n/ui'
+import { cn } from '@/lib/utils'
 import ThemeToggle from '../themeToggle'
 import { buttonVariants } from '../ui/button'
 
@@ -20,25 +21,145 @@ const anchors: { href: string; label: TranslationKey }[] = [
 ---
 
 <header
-	class="fixed top-0 z-30 w-full flex justify-between items-center bg-linear-to-b from-background/85 via-background/40 to-transparent p-2 px-4"
+	id="site-header"
+	class="fixed top-0 z-30 flex w-full items-center justify-between border-b border-transparent px-4 py-2 transition-[background-color,border-color,backdrop-filter] duration-300 data-scrolled:border-border/60 data-scrolled:bg-background/80 data-scrolled:backdrop-blur-md md:grid md:grid-cols-[1fr_auto_1fr]"
 >
-	<a href="#hero" class="text-xl font-bold">BryanAG</a>
+	<a
+		href="#hero"
+		class="justify-self-start rounded-md text-xl font-bold outline-none transition-[opacity,scale] hover:opacity-75 focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
+	>
+		BryanAG
+	</a>
 
-	<nav class="hidden md:flex gap-4">
+	<nav class="relative hidden md:flex">
+		<span
+			data-nav-pill
+			class="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-foreground/10 opacity-0 transition-[translate,width,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+			aria-hidden="true"
+		></span>
 		{anchors.map(({ href, label }) => (
-			<a {href} class="hover:underline text-sm">
+			<a
+				{href}
+				data-nav-link
+				class="relative rounded-full px-3 py-1.5 text-sm text-muted-foreground outline-none transition-[color,scale] duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-95 aria-[current]:text-foreground"
+			>
 				{t(label)}
 			</a>
 		))}
 	</nav>
 
-	<div class="flex items-center gap-4">
+	<div class="flex items-center gap-4 justify-self-end">
 		<a
 			href="#contact"
-			class={buttonVariants({ variant: 'secondary', size: 'sm' })}
+			data-nav-link
+			class={cn(
+				buttonVariants({ variant: 'secondary', size: 'sm' }),
+				'duration-300 active:scale-95 aria-[current]:bg-primary aria-[current]:text-primary-foreground aria-[current]:hover:bg-primary/85',
+			)}
 		>
 			{t('header.contact')}
 		</a>
 		<ThemeToggle client:load lang={lang} />
 	</div>
 </header>
+
+<script>
+const header = document.querySelector<HTMLElement>('#site-header')
+const pill = header?.querySelector<HTMLElement>('[data-nav-pill]')
+const nav = pill?.parentElement
+
+if (header && pill && nav) {
+	const items = [
+		...header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'),
+	].flatMap((link) => {
+		const section = document.getElementById(link.hash.slice(1))
+		return section ? [{ link, section }] : []
+	})
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+	let active: HTMLAnchorElement | null = null
+	let isJumping = false
+	let jumpTimer = 0
+	let isQueued = false
+
+	const placePill = (animate: boolean) => {
+		const target = active && nav.contains(active) ? active : null
+		if (!target) {
+			pill.style.opacity = '0'
+			return
+		}
+		// Si estaba oculto aparece en su sitio, en vez de deslizarse desde otro.
+		const shouldSlide = animate && pill.style.opacity === '1'
+		if (!shouldSlide) pill.style.transitionProperty = 'opacity'
+		pill.style.width = `${target.offsetWidth}px`
+		pill.style.translate = `${target.offsetLeft}px 0`
+		pill.style.opacity = '1'
+		if (!shouldSlide) {
+			pill.getBoundingClientRect()
+			pill.style.transitionProperty = ''
+		}
+	}
+
+	const setActive = (link: HTMLAnchorElement | null) => {
+		if (link === active) return
+		active?.removeAttribute('aria-current')
+		link?.setAttribute('aria-current', 'location')
+		active = link
+		placePill(true)
+	}
+
+	const update = () => {
+		isQueued = false
+		header.toggleAttribute('data-scrolled', window.scrollY > 16)
+		if (isJumping) return
+
+		const root = document.documentElement
+		const isAtBottom =
+			window.scrollY + window.innerHeight >= root.scrollHeight - 4
+		const line = window.innerHeight * 0.4
+		const current = isAtBottom
+			? items.at(-1)
+			: items.findLast(
+					({ section }) => section.getBoundingClientRect().top <= line,
+				)
+		setActive(current?.link ?? null)
+	}
+	const queueUpdate = () => {
+		if (isQueued) return
+		isQueued = true
+		requestAnimationFrame(update)
+	}
+
+	const endJump = () => {
+		if (!isJumping) return
+		isJumping = false
+		clearTimeout(jumpTimer)
+		queueUpdate()
+	}
+
+	for (const { link } of items) {
+		link.addEventListener('click', (event) => {
+			if (event.ctrlKey || event.metaKey || event.shiftKey) return
+			// Va directo al enlace elegido, sin pasar por las secciones intermedias.
+			isJumping = true
+			clearTimeout(jumpTimer)
+			jumpTimer = window.setTimeout(endJump, 1500)
+			setActive(link)
+			if (!reducedMotion.matches && nav.contains(link)) {
+				pill.animate(
+					{ scale: ['1', '0.9 0.8', '1.04', '1'] },
+					{ duration: 420, easing: 'ease-out' },
+				)
+			}
+		})
+	}
+
+	window.addEventListener('scroll', queueUpdate, { passive: true })
+	window.addEventListener('scrollend', endJump)
+	window.addEventListener('wheel', endJump, { passive: true })
+	window.addEventListener('touchmove', endJump, { passive: true })
+	window.addEventListener('resize', queueUpdate)
+	new ResizeObserver(() => placePill(false)).observe(nav)
+	update()
+}
+</script>

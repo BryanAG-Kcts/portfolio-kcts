@@ -97,4 +97,10 @@ export const en = {
 	'about.impact.title': 'I build for my community',
 	'about.impact.text':
 		'I want technology to be useful to the people around me. That is why my degree project, Explora Ocaña, helps people discover what my city offers in tourism and culture.',
+	'footer.title': "Let's talk!",
+	'footer.desc': '📬 Contact me',
+	'footer.text':
+		'Have an idea, an opportunity, or just want to say hi? Reach me wherever you prefer.',
+	'footer.email': 'Email',
+	'footer.backToTop': 'Back to top',
 } satisfies Record<keyof typeof es, string>

@@ -28,11 +28,8 @@ if (typeof console !== 'undefined') {
 }
 
 import {
-	Component,
 	type KeyboardEvent as ReactKeyboardEvent,
-	type ReactNode,
 	type PointerEvent as ReactPointerEvent,
-	type RefObject,
 	useCallback,
 	useEffect,
 	useId,
@@ -41,6 +38,12 @@ import {
 } from 'react'
 import type { Locale } from '@/i18n/meta'
 import { getTranslations } from '@/i18n/ui'
+import {
+	SceneErrorBoundary,
+	useInView,
+	useIsDarkTheme,
+	useReducedMotion,
+} from '@/lib/scene'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '../ui/button'
 import {
@@ -66,84 +69,6 @@ const GL_CONFIG = {
 	antialias: true,
 	alpha: true,
 	powerPreference: 'high-performance' as const,
-}
-
-interface SceneErrorBoundaryState {
-	hasError: boolean
-}
-
-class SceneErrorBoundary extends Component<
-	{ children: ReactNode },
-	SceneErrorBoundaryState
-> {
-	state: SceneErrorBoundaryState = { hasError: false }
-
-	static getDerivedStateFromError(): SceneErrorBoundaryState {
-		return { hasError: true }
-	}
-
-	render() {
-		return this.state.hasError ? null : this.props.children
-	}
-}
-
-function useIsDarkTheme(): boolean {
-	const [dark, setDark] = useState(
-		() =>
-			typeof document !== 'undefined' &&
-			document.documentElement.classList.contains('dark'),
-	)
-
-	useEffect(() => {
-		const root = document.documentElement
-		const update = () => setDark(root.classList.contains('dark'))
-		update()
-
-		const observer = new MutationObserver(update)
-		observer.observe(root, { attributes: true, attributeFilter: ['class'] })
-		return () => observer.disconnect()
-	}, [])
-
-	return dark
-}
-
-function useReducedMotion(): boolean {
-	const [reducedMotion, setReducedMotion] = useState(
-		() =>
-			typeof window !== 'undefined' &&
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-	)
-
-	useEffect(() => {
-		const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-		const update = () => setReducedMotion(mediaQuery.matches)
-		update()
-		mediaQuery.addEventListener('change', update)
-		return () => mediaQuery.removeEventListener('change', update)
-	}, [])
-
-	return reducedMotion
-}
-
-function useInView(targetRef: RefObject<HTMLElement | null>): boolean {
-	const [inView, setInView] = useState(true)
-
-	useEffect(() => {
-		const element = targetRef.current
-		if (!element || typeof IntersectionObserver === 'undefined') return
-
-		const observer = new IntersectionObserver(
-			(entries) => {
-				const entry = entries[0]
-				if (entry) setInView(entry.isIntersecting)
-			},
-			{ threshold: 0.02 },
-		)
-		observer.observe(element)
-		return () => observer.disconnect()
-	}, [targetRef])
-
-	return inView
 }
 
 function getFirstTwoPointers(gesture: GestureState) {
