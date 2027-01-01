@@ -1,0 +1,62 @@
+---
+import type { Locale } from '@/i18n/meta'
+import { getTranslations } from '@/i18n/ui'
+import SectionLayout from '@/layouts/sectionLayout.astro'
+import CertificateDeck from './certificateDeck'
+
+interface Props {
+	lang: Locale
+}
+
+const { lang } = Astro.props
+const t = getTranslations(lang)
+
+const formatDate = (date: string) =>
+	new Intl.DateTimeFormat(lang, {
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC',
+	}).format(new Date(date))
+
+// Cada PDF está en public/certificates/<id>.pdf
+const CERTIFICATES = [
+	{
+		id: 'oracle-sql',
+		issuer: 'Oracle Academy',
+		kind: 'course',
+		date: '2024-12',
+	},
+	{
+		id: 'spring-boot',
+		issuer: 'Código Facilito',
+		kind: 'course',
+		date: '2024-05',
+	},
+	{ id: 'react', issuer: 'Código Facilito', kind: 'course', date: '2024-05' },
+	{ id: 'clean-architecture', issuer: 'Pragma', kind: 'talk', date: '2022-04' },
+	{
+		id: 'database-patterns',
+		issuer: 'Código Facilito',
+		kind: 'course',
+		date: '2024-05',
+	},
+] as const
+
+const certificates = CERTIFICATES.map(({ id, issuer, kind, date }) => ({
+	id,
+	issuer,
+	name: t(`certificates.${id}`),
+	kind: t(`certificates.kind.${kind}`),
+	date: formatDate(date),
+	href: `/certificates/${id}.pdf`,
+}))
+---
+
+<SectionLayout
+	id="certificates"
+	title={t('certificates.title')}
+	desc={t('certificates.desc')}
+	size="lg"
+>
+	<CertificateDeck client:visible certificates={certificates} lang={lang} />
+</SectionLayout>
