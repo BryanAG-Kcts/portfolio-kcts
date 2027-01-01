@@ -1,0 +1,22 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"redirects": [
+		{ "source": "/", "destination": "/en/", "permanent": true },
+		{
+			"source": "/sitemap.xml",
+			"destination": "/sitemap-index.xml",
+			"permanent": true
+		}
+	],
+	"headers": [
+		{
+			"source": "/:lang(es|en)/cv.pdf",
+			"headers": [
+				{
+					"key": "Content-Disposition",
+					"value": "inline; filename=\"Bryan Alvarez CV.pdf\""
+				}
+			]
+		}
+	]
+}

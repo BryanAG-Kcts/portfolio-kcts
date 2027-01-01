@@ -1,0 +1,77 @@
+---
+import { defaultMeta, type Locale } from '@/i18n/meta'
+import { getLocalizedPath } from '@/i18n/routing'
+import { getTranslations } from '@/i18n/ui'
+import { PROFILE } from '@/lib/profile'
+
+interface Props {
+	lang: Locale
+}
+
+const { lang } = Astro.props
+const t = getTranslations(lang)
+const { title, description } = defaultMeta[lang]
+
+const root = new URL('/', Astro.site).toString()
+const page = new URL(getLocalizedPath('/', lang), Astro.site).toString()
+const personId = `${root}#person`
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${root}#website`,
+			url: root,
+			name: 'BryanAG',
+			publisher: { '@id': personId },
+		},
+		{
+			'@type': 'ProfilePage',
+			'@id': `${page}#page`,
+			url: page,
+			name: title,
+			description,
+			inLanguage: lang,
+			isPartOf: { '@id': `${root}#website` },
+			mainEntity: { '@id': personId },
+		},
+		{
+			'@type': 'Person',
+			'@id': personId,
+			name: PROFILE.name,
+			alternateName: ['Bryan Álvarez', 'BryanAG', 'BryanAG-kcts'],
+			jobTitle: t('hero.title3'),
+			url: page,
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Ocaña',
+				addressCountry: 'CO',
+			},
+			affiliation: {
+				'@type': 'CollegeOrUniversity',
+				name: 'Universidad Francisco de Paula Santander Ocaña',
+			},
+			knowsAbout: [
+				'React',
+				'TypeScript',
+				'Next.js',
+				'Astro',
+				'Node.js',
+				'PHP',
+				'Symfony',
+				'PostgreSQL',
+				'Oracle SQL',
+				'Expo',
+			],
+			sameAs: [PROFILE.linkedin, PROFILE.github],
+		},
+	],
+}
+---
+
+<script
+	is:inline
+	type="application/ld+json"
+	set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+/>

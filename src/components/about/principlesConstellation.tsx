@@ -149,6 +149,14 @@ export default function PrinciplesConstellation({ lang }: Props) {
 					</AnimatePresence>
 				</div>
 
+				{/* El resto de principios también está en el HTML, para buscadores. */}
+				{STARS.filter((star) => star.id !== activeId).map((star) => (
+					<div key={star.id} hidden>
+						<h3>{t(`about.${star.id}.title`)}</h3>
+						<p>{t(`about.${star.id}.text`)}</p>
+					</div>
+				))}
+
 				<p
 					className={cn(
 						'mt-4 text-xs',

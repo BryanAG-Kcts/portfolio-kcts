@@ -5,6 +5,7 @@ import LinkedIn from '@/assets/logos/linkedin.svg'
 import type { Locale } from '@/i18n/meta'
 import { getTranslations } from '@/i18n/ui'
 import SectionLayout from '@/layouts/sectionLayout.astro'
+import { PROFILE } from '@/lib/profile'
 import FooterScene from './footerScene'
 
 interface Props {
@@ -18,21 +19,21 @@ const year = new Date().getFullYear()
 const links = [
 	{
 		name: t('footer.email'),
-		handle: 'bryanalvarezg.kcts@gmail.com',
-		href: 'mailto:bryanalvarezg.kcts@gmail.com',
+		handle: PROFILE.email,
+		href: `mailto:${PROFILE.email}`,
 		icon: Mail,
 	},
 	{
 		name: 'LinkedIn',
-		handle: 'bryanag-kcts',
-		href: 'https://www.linkedin.com/in/bryanag-kcts/',
+		handle: PROFILE.handle,
+		href: PROFILE.linkedin,
 		icon: LinkedIn,
 		external: true,
 	},
 	{
 		name: 'GitHub',
-		handle: 'bryanag-kcts',
-		href: 'https://github.com/bryanag-kcts',
+		handle: PROFILE.handle,
+		href: PROFILE.github,
 		icon: GitHub,
 		external: true,
 	},

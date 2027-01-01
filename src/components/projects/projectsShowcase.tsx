@@ -265,6 +265,17 @@ export default function ProjectsShowcase({ projects, lang }: Props) {
 						</div>
 					</motion.article>
 				</AnimatePresence>
+
+				{/* Los demás proyectos también están en el HTML, para buscadores. */}
+				{projects
+					.filter((project) => project.id !== active.id)
+					.map((project) => (
+						<article key={project.id} hidden>
+							<h3>{project.name}</h3>
+							<p>{project.description}</p>
+							{project.link && <a href={project.link}>{project.name}</a>}
+						</article>
+					))}
 			</div>
 		</div>
 	)

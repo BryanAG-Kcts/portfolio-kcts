@@ -1,5 +1,7 @@
 export const locales = ['es', 'en'] as const
 export type Locale = (typeof locales)[number]
+/** Si cambia, actualiza también la redirección de `/` en vercel.json. */
+export const defaultLocale: Locale = 'en'
 
 export interface SiteMeta {
 	title: string
@@ -9,15 +11,15 @@ export interface SiteMeta {
 
 export const defaultMeta: Record<Locale, SiteMeta> = {
 	es: {
-		title: 'BryanAG | Portafolio',
+		title: 'Bryan Álvarez | Desarrollador Fullstack en Ocaña',
 		description:
-			'Portafolio personal: proyectos, experiencia y aprendizaje como desarrollador.',
+			'Soy Bryan Álvarez (BryanAG), desarrollador fullstack de Ocaña, Colombia. Conoce mis proyectos y mi experiencia con React, TypeScript, Symfony y Oracle SQL.',
 		ogLocale: 'es_ES',
 	},
 	en: {
-		title: 'BryanAG | Portfolio',
+		title: 'Bryan Álvarez | Fullstack Developer in Colombia',
 		description:
-			'Personal portfolio: projects, experience and learning journey as a developer.',
+			"I'm Bryan Álvarez (BryanAG), a fullstack developer from Ocaña, Colombia. See my projects and experience with React, TypeScript, Symfony and Oracle SQL.",
 		ogLocale: 'en_US',
 	},
 }

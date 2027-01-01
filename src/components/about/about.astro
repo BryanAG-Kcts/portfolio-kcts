@@ -14,7 +14,7 @@ interface Props {
 const lang = Astro.props.lang
 const t = getTranslations(lang)
 
-const cvHref = encodeURI(`/Bryan Alvarez CV (${lang.toUpperCase()}).pdf`)
+const cvHref = `/${lang}/cv.pdf`
 ---
 
 <SectionLayout id="about" title={t('about.title')} desc={t('about.desc')}>

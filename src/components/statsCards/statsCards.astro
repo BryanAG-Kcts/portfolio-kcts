@@ -40,10 +40,10 @@ const CARDS = [
 				class="group bg-card rounded-lg border border-transparent p-4 px-8 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-border hover:bg-accent/30 hover:shadow-lg"
 				data-stat-card
 			>
-				<h3 class="mb-1 text-3xl font-bold tabular-nums">
-					<span class="stat-value" data-stat-value={card.value}>0</span>
+				<p class="mb-1 text-3xl font-bold tabular-nums">
+					<span class="stat-value" data-stat-value={card.value}>{card.value}</span>
 					<span>{card.suffix}</span>
-				</h3>
+				</p>
 				<p class="text-muted-foreground text-sm sm:text-base">{card.desc}</p>
 			</div>
 		))}
@@ -113,7 +113,9 @@ const CARDS = [
 		const cards = document.querySelectorAll<HTMLElement>('[data-stat-card]')
 		cards.forEach((card) => {
 			const value = card.querySelector<HTMLElement>('[data-stat-value]')
-			if (value?.dataset.animated === 'true') return
+			if (!value || value.dataset.animated === 'true') return
+			// El HTML trae la cifra final; solo se pone a cero si se va a animar.
+			value.textContent = '0'
 			observer.observe(card)
 		})
 	}

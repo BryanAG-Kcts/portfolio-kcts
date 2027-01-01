@@ -9,6 +9,7 @@ import Footer from './footer/footer.astro'
 import Hero from './hero/hero.astro'
 import Projects from './projects/projects.astro'
 import StatsCards from './statsCards/statsCards.astro'
+import StructuredData from './structuredData.astro'
 import Tech from './tech/tech.astro'
 
 interface Props {
@@ -19,13 +20,16 @@ const { lang } = Astro.props
 ---
 
 <Layout lang={lang}>
+	<StructuredData slot="head" lang={lang} />
 	<Header lang={lang} />
-	<Hero lang={lang} />
-	<StatsCards lang={lang} />
-	<Experience lang={lang} />
-	<Projects lang={lang} />
-	<Tech lang={lang} />
-	<About lang={lang} />
-	<Certificates lang={lang} />
+	<main>
+		<Hero lang={lang} />
+		<StatsCards lang={lang} />
+		<Experience lang={lang} />
+		<Projects lang={lang} />
+		<Tech lang={lang} />
+		<About lang={lang} />
+		<Certificates lang={lang} />
+	</main>
 	<Footer lang={lang} />
 </Layout>

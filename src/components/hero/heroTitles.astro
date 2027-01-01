@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '@/i18n/meta'
 import { getTranslations } from '@/i18n/ui'
+import { PROFILE } from '@/lib/profile'
 
 interface Props {
 	lang: Locale
@@ -38,7 +39,7 @@ const titles = [
 		))}
 	</div>
 
-	<p class="text-sm sm:text-base">Bryan David Álvarez Galvis</p>
+	<h1 class="text-sm sm:text-base">{PROFILE.name}</h1>
 </div>
 
 <style>

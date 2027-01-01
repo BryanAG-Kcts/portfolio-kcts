@@ -17,6 +17,7 @@
 	},
 	"dependencies": {
 		"@astrojs/react": "7.1.x",
+		"@astrojs/sitemap": "3.7.x",
 		"@base-ui/react": "1.10.x",
 		"@fontsource-variable/inter": "6.0.x",
 		"@fontsource/poppins": "6.0.x",
