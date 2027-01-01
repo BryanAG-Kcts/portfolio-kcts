@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 import LanguageSwitcher from '../languageSwitcher.astro'
 import ThemeToggle from '../themeToggle.astro'
 import { buttonVariants } from '../ui/button'
+import MobileMenu from './mobileMenu.astro'
 
 interface Props {
 	lang: Locale
@@ -56,7 +57,8 @@ const anchors: { href: string; label: TranslationKey }[] = [
 			data-nav-link
 			class={cn(
 				buttonVariants({ variant: 'secondary', size: 'sm' }),
-				'duration-300 active:scale-95 aria-[current]:bg-primary aria-[current]:text-primary-foreground aria-[current]:hover:bg-primary/85',
+				// En pantallas muy estrechas no cabe: queda en el menú.
+				'max-[359px]:hidden duration-300 active:scale-95 aria-[current]:bg-primary aria-[current]:text-primary-foreground aria-[current]:hover:bg-primary/85',
 			)}
 		>
 			{t('header.contact')}
@@ -64,6 +66,10 @@ const anchors: { href: string; label: TranslationKey }[] = [
 		<div class="flex items-center gap-2">
 			<LanguageSwitcher lang={lang} />
 			<ThemeToggle lang={lang} />
+			<MobileMenu
+				lang={lang}
+				anchors={[...anchors, { href: '#contact', label: 'header.contact' }]}
+			/>
 		</div>
 	</div>
 </header>
@@ -81,6 +87,9 @@ if (header && pill && nav) {
 		return section ? [{ link, section }] : []
 	})
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+	const menuLinks =
+		header.querySelectorAll<HTMLAnchorElement>('[data-menu-link]')
 
 	let active: HTMLAnchorElement | null = null
 	let isJumping = false
@@ -110,6 +119,11 @@ if (header && pill && nav) {
 		active?.removeAttribute('aria-current')
 		link?.setAttribute('aria-current', 'location')
 		active = link
+		for (const menuLink of menuLinks) {
+			if (link && menuLink.hash === link.hash) {
+				menuLink.setAttribute('aria-current', 'location')
+			} else menuLink.removeAttribute('aria-current')
+		}
 		placePill(true)
 	}
 

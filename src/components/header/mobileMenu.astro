@@ -1,0 +1,65 @@
+---
+import { Menu, X } from 'lucide-react'
+import type { Locale } from '@/i18n/meta'
+import { getTranslations, type TranslationKey } from '@/i18n/ui'
+import { cn } from '@/lib/utils'
+import { buttonVariants } from '../ui/button'
+
+interface Props {
+	lang: Locale
+	anchors: { href: string; label: TranslationKey }[]
+}
+
+const { lang, anchors } = Astro.props
+const t = getTranslations(lang)
+---
+
+{/* Popover nativo: abre sin JavaScript y se cierra con Escape o al tocar fuera. */}
+<button
+	type="button"
+	popovertarget="mobile-menu"
+	aria-label={t('header.openMenu')}
+	class={cn(
+		buttonVariants({ variant: 'outline', size: 'icon' }),
+		'group/menu md:hidden',
+	)}
+	data-menu-button
+>
+	<Menu className="group-data-open/menu:hidden" aria-hidden="true" />
+	<X className="hidden group-data-open/menu:block" aria-hidden="true" />
+</button>
+
+<nav
+	id="mobile-menu"
+	popover
+	aria-label={t('header.sections')}
+	class="inset-x-4 top-14 bottom-auto m-0 w-auto animate-in rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-lg fade-in slide-in-from-top-2 duration-200 motion-reduce:animate-none md:hidden"
+>
+	<ul class="flex flex-col">
+		{anchors.map(({ href, label }) => (
+			<li>
+				<a
+					href={href}
+					data-menu-link
+					class="block rounded-xl px-4 py-3 text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current]:bg-accent aria-[current]:font-medium aria-[current]:text-foreground"
+				>
+					{t(label)}
+				</a>
+			</li>
+		))}
+	</ul>
+</nav>
+
+<script>
+const menu = document.querySelector<HTMLElement>('#mobile-menu')
+const button = document.querySelector<HTMLElement>('[data-menu-button]')
+
+menu?.addEventListener('toggle', (event) => {
+	button?.toggleAttribute('data-open', event.newState === 'open')
+})
+menu?.addEventListener('click', (event) => {
+	if (event.target instanceof Element && event.target.closest('a')) {
+		menu.hidePopover()
+	}
+})
+</script>

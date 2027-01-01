@@ -1,0 +1,64 @@
+---
+import { FigurePoster } from '@/components/hero/figurePoster'
+import { buttonVariants } from '@/components/ui/button'
+import { defaultLocale, locales } from '@/i18n/meta'
+import { getLocalizedPath } from '@/i18n/routing'
+import { getTranslations } from '@/i18n/ui'
+import Layout from '@/layouts/layout.astro'
+
+// Hay una sola 404 para todo el sitio: incluye cada idioma y el script
+// muestra el de la URL visitada.
+const versions = locales.map((locale) => {
+	const t = getTranslations(locale)
+	return {
+		locale,
+		title: t('notFound.title'),
+		text: t('notFound.text'),
+		home: t('notFound.home'),
+		href: getLocalizedPath('/', locale),
+	}
+})
+const pageTitle = `${getTranslations(defaultLocale)('notFound.title')} | BryanAG`
+---
+
+<Layout lang={defaultLocale} title={pageTitle} noindex>
+	<main
+		class="hero-cosmos-bg relative flex min-h-svh flex-col items-center justify-center gap-6 overflow-hidden px-4 text-center"
+	>
+		<div
+			aria-hidden="true"
+			class="hero-cosmos-stars pointer-events-none absolute inset-0"
+		></div>
+
+		<div class="relative"><FigurePoster /></div>
+
+		{versions.map(({ locale, title, text, home, href }) => (
+			<div
+				class="relative"
+				lang={locale}
+				data-not-found={locale}
+				data-title={`${title} | BryanAG`}
+				hidden={locale !== defaultLocale}
+			>
+				<p class="font-mono text-sm text-muted-foreground">404</p>
+				<h1 class="mt-2 text-3xl font-bold sm:text-5xl">{title}</h1>
+				<p class="mt-3 text-muted-foreground">{text}</p>
+				<a href={href} class:list={[buttonVariants({ size: 'lg' }), 'mt-6']}>
+					{home}
+				</a>
+			</div>
+		))}
+
+		<script is:inline>
+		;(() => {
+			const lang = location.pathname.split('/')[1]
+			const versions = [...document.querySelectorAll('[data-not-found]')]
+			const match = versions.find((el) => el.dataset.notFound === lang)
+			if (!match) return
+			for (const el of versions) el.hidden = el !== match
+			document.documentElement.lang = lang
+			document.title = match.dataset.title
+		})()
+		</script>
+	</main>
+</Layout>

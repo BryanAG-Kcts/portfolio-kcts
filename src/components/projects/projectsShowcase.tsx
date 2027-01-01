@@ -67,7 +67,7 @@ export default function ProjectsShowcase({ projects, lang }: Props) {
 	}
 
 	return (
-		<div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 items-start">
+		<div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 items-start">
 			{/* Index list */}
 			<div className="flex flex-col">
 				<p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-4 px-1">
